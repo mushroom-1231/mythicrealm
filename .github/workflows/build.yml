@@ -27,15 +27,18 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Restore textures
-        run: |
-          base64 -d tools/textures.b64 > /tmp/textures.tgz
-          tar -xzf /tmp/textures.tgz -C src/main/resources/assets/mythicrealm
-
       - name: Build
         run: |
+          LOG=/tmp/build.log
+          echo "== stage: restore textures ==" > "$LOG"
+          mkdir -p src/main/resources/assets/mythicrealm
+          base64 -d tools/textures.b64 > /tmp/textures.tgz
+          tar -xzf /tmp/textures.tgz -C src/main/resources/assets/mythicrealm 2>&1 | tee -a "$LOG"
+          echo "== stage: gradle build ==" >> "$LOG"
           set -o pipefail
-          gradle build --stacktrace --console=plain 2>&1 | tee /tmp/build.log
+          gradle build --stacktrace --console=plain 2>&1 | tee -a "$LOG"
+          echo "== stage: done ==" >> "$LOG"
+          ls -l build/libs >> "$LOG" || true
 
       - name: Upload jar
         if: success()
@@ -57,7 +60,7 @@ jobs:
             echo "- time: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo ""
             echo '```'
-            tail -n 120 /tmp/build.log 2>/dev/null || echo "no log"
+            tail -n 150 /tmp/build.log 2>/dev/null || echo "no log"
             echo '```'
           } > ci/last-build.md
           git config user.name "github-actions[bot]"

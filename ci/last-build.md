@@ -1,8 +1,8 @@
 # Last build
 
 - status: success
-- commit: c37d40574f258a4df8afc1caf4e3b0563c0adabf
-- time: 2026-12-26T13:31:29Z
+- commit: d29d47b96d4a257165cce7a914bb5cf0be9d85bc
+- time: 2026-12-26T13:37:05Z
 
 ## head
 ```
@@ -18,12 +18,12 @@ Creating Minecraft artifacts without recompilation.
 Loaded 131 artifacts from /home/runner/work/mythicrealm/mythicrealm/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
 [1m*** Started working on [4mdownloadJson[0m[0m
  [1m[92m✓[0m Completed [4mdownloadJson[0m in 0.02s
-[1m*** Started working on [4mdownloadServer[0m[0m
 [1m*** Started working on [4mdownloadClient[0m[0m
 [1m*** Started working on [4mdownloadClientMappings[0m[0m
+[1m*** Started working on [4mdownloadServer[0m[0m
+ [1m[92m✓[0m Completed [4mdownloadClientMappings[0m in 0.03s
  [1m[92m✓[0m Completed [4mdownloadServer[0m in 0.03s
  [1m[92m✓[0m Completed [4mdownloadClient[0m in 0.03s
- [1m[92m✓[0m Completed [4mdownloadClientMappings[0m in 0.03s
 [1m*** Started working on [4mmergeMappings[0m[0m
  [1m[92m♻[0m Used cache of [4mmergeMappings[0m in 0.00s
 [1m*** Started working on [4mstripClient[0m[0m
@@ -44,18 +44,10 @@ Loaded 131 artifacts from /home/runner/work/mythicrealm/mythicrealm/build/tmp/cr
  [1m[92m♻[0m Used cache of [4mapplyDevTransforms[0m in 0.00s
 [1m*** Started working on [4mbinaryWithNeoForge[0m[0m
  [1m[92m♻[0m Used cache of [4mbinaryWithNeoForge[0m in 0.00s
-Total runtime: 0.84s
+Total runtime: 2.11s
 
 
 > Task :compileJava
-/home/runner/work/mythicrealm/mythicrealm/src/main/java/com/mythicrealm/datagen/DataGenerators.java:14: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
-@EventBusSubscriber(modid = MythicRealm.MODID, bus = EventBusSubscriber.Bus.MOD)
-                                               ^
-/home/runner/work/mythicrealm/mythicrealm/src/main/java/com/mythicrealm/datagen/DataGenerators.java:14: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
-@EventBusSubscriber(modid = MythicRealm.MODID, bus = EventBusSubscriber.Bus.MOD)
-                                                                       ^
-2 warnings
-
 > Task :processResources
 > Task :classes
 > Task :jarJar NO-SOURCE
@@ -67,23 +59,23 @@ Total runtime: 0.84s
 > Task :test NO-SOURCE
 > Task :check UP-TO-DATE
 > Task :build
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798291871628.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798292208829.json
 
-BUILD SUCCESSFUL in 19s
+BUILD SUCCESSFUL in 21s
 4 actionable tasks: 4 executed
 == stage: done ==
 total 24
--rw-r--r-- 1 runner runner 22979 Dec 26 13:31 mythicrealm-0.1.0.jar
+-rw-r--r-- 1 runner runner 22920 Dec 26 13:37 mythicrealm-0.1.0.jar
 ```
 ## tail
 ```
-@EventBusSubscriber(modid = MythicRealm.MODID, bus = EventBusSubscriber.Bus.MOD)
-                                               ^
-/home/runner/work/mythicrealm/mythicrealm/src/main/java/com/mythicrealm/datagen/DataGenerators.java:14: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
-@EventBusSubscriber(modid = MythicRealm.MODID, bus = EventBusSubscriber.Bus.MOD)
-                                                                       ^
-2 warnings
+ [1m[92m♻[0m Used cache of [4mapplyDevTransforms[0m in 0.00s
+[1m*** Started working on [4mbinaryWithNeoForge[0m[0m
+ [1m[92m♻[0m Used cache of [4mbinaryWithNeoForge[0m in 0.00s
+Total runtime: 2.11s
 
+
+> Task :compileJava
 > Task :processResources
 > Task :classes
 > Task :jarJar NO-SOURCE
@@ -95,11 +87,11 @@ total 24
 > Task :test NO-SOURCE
 > Task :check UP-TO-DATE
 > Task :build
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798291871628.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798292208829.json
 
-BUILD SUCCESSFUL in 19s
+BUILD SUCCESSFUL in 21s
 4 actionable tasks: 4 executed
 == stage: done ==
 total 24
--rw-r--r-- 1 runner runner 22979 Dec 26 13:31 mythicrealm-0.1.0.jar
+-rw-r--r-- 1 runner runner 22920 Dec 26 13:37 mythicrealm-0.1.0.jar
 ```

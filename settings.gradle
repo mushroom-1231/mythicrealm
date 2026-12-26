@@ -1,0 +1,30 @@
+pluginManagement {
+    repositories {
+        if (System.getenv('CI')) {
+            // GitHub Actions：官方插件仓库
+            gradlePluginPortal()
+        } else {
+            // 国内：Aliyun 的 gradle-plugin 仓库镜像了 Gradle Plugin Portal
+            maven { name = 'AliyunGradlePlugin'; url = 'https://maven.aliyun.com/repository/gradle-plugin' }
+            maven { name = 'AliyunPublic'; url = 'https://maven.aliyun.com/repository/public' }
+            gradlePluginPortal()
+        }
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        if (System.getenv('CI')) {
+            // 云端构建，直连官方源
+            maven { name = 'NeoForged'; url = 'https://maven.neoforged.net/releases' }
+        } else {
+            // 本地构建：官方源在国内多数网络不可达，用 bmclapi 镜像
+            maven { name = 'BMCLAPI'; url = 'https://bmclapi2.bangbang93.com/maven' }
+        }
+        maven { name = 'AliyunPublic'; url = 'https://maven.aliyun.com/repository/public' }
+        maven { name = 'AliyunCentral'; url = 'https://maven.aliyun.com/repository/central' }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'mythicrealm'

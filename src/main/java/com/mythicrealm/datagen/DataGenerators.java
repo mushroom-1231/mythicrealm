@@ -11,7 +11,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 /**
  * 数据生成入口：把 Java 里的定义编译成 JSON。
  */
-@EventBusSubscriber(modid = MythicRealm.MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = MythicRealm.MODID)
 public class DataGenerators {
 
     @SubscribeEvent

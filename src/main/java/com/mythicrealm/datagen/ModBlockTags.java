@@ -8,7 +8,6 @@ import net.minecraft.data.tags.BlockTagsProvider;
 import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-import javax.annotation.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -18,7 +17,7 @@ public class ModBlockTags extends BlockTagsProvider {
 
     public ModBlockTags(PackOutput output,
                         CompletableFuture<HolderLookup.Provider> lookupProvider,
-                        @Nullable ExistingFileHelper existingFileHelper) {
+                        ExistingFileHelper existingFileHelper) {
         super(output, lookupProvider, MythicRealm.MODID, existingFileHelper);
     }
 

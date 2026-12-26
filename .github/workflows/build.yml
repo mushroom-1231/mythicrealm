@@ -59,8 +59,13 @@ jobs:
             echo "- commit: ${{ github.sha }}"
             echo "- time: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo ""
+            echo "## head"
             echo '```'
-            tail -n 150 /tmp/build.log 2>/dev/null || echo "no log"
+            head -n 200 /tmp/build.log 2>/dev/null || echo "no log"
+            echo '```'
+            echo "## tail"
+            echo '```'
+            tail -n 25 /tmp/build.log 2>/dev/null || echo "no log"
             echo '```'
           } > ci/last-build.md
           git config user.name "github-actions[bot]"
